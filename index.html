@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Desafio Milionário - Mayza & Josué</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      background:
+        radial-gradient(circle at top, #273b80 0%, #10162f 45%, #070a18 100%);
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    .game {
+      width: 100%;
+      max-width: 480px;
+      text-align: center;
+    }
+
+    .logo {
+      width: 110px;
+      height: 110px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #ffd84d, #f39b00);
+      border: 6px solid #fff2a8;
+      box-shadow:
+        0 0 25px rgba(255, 205, 50, 0.6),
+        inset 0 0 20px rgba(255,255,255,0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 55px;
+    }
+
+    h1 {
+      font-size: 34px;
+      line-height: 1.05;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #ffd83d;
+      text-shadow: 0 3px 10px rgba(0,0,0,0.6);
+    }
+
+    .names {
+      margin-top: 10px;
+      font-size: 21px;
+      font-weight: bold;
+      color: #ffffff;
+    }
+
+    .subtitle {
+      margin-top: 8px;
+      color: #cbd3f5;
+      font-size: 15px;
+    }
+
+    .card {
+      margin-top: 28px;
+      padding: 25px;
+      border-radius: 24px;
+      background: rgba(16, 23, 55, 0.88);
+      border: 1px solid rgba(255,255,255,0.15);
+      box-shadow: 0 15px 45px rgba(0,0,0,0.45);
+      backdrop-filter: blur(10px);
+    }
+
+    .players-title {
+      font-size: 18px;
+      margin-bottom: 18px;
+      color: #e7ebff;
+    }
+
+    .players {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .player {
+      border: 2px solid transparent;
+      border-radius: 18px;
+      padding: 18px 10px;
+      background: #1b2550;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .player:hover {
+      transform: translateY(-3px);
+      background: #26346c;
+    }
+
+    .player.selected {
+      border-color: #ffd83d;
+      box-shadow: 0 0 18px rgba(255,216,61,0.35);
+    }
+
+    .avatar {
+      width: 70px;
+      height: 70px;
+      margin: 0 auto 10px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      background: linear-gradient(145deg, #6c7cff, #3947a3);
+      border: 3px solid #ffffff;
+    }
+
+    .player:nth-child(2) .avatar {
+      background: linear-gradient(145deg, #ff75bb, #a83275);
+    }
+
+    .player-name {
+      font-weight: bold;
+      font-size: 18px;
+    }
+
+    .player-info {
+      margin-top: 4px;
+      font-size: 12px;
+      color: #bfc7eb;
+    }
+
+    .start-button {
+      width: 100%;
+      margin-top: 22px;
+      padding: 16px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(90deg, #ffd83d, #ffae00);
+      color: #171717;
+      font-size: 18px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 7px 20px rgba(255,180,0,0.25);
+      transition: 0.2s;
+    }
+
+    .start-button:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+    }
+
+    .start-button:active {
+      transform: scale(0.98);
+    }
+
+    .footer {
+      margin-top: 18px;
+      color: #858fb8;
+      font-size: 12px;
+    }
+
+    #message {
+      min-height: 20px;
+      margin-top: 12px;
+      color: #ffcc4d;
+      font-size: 13px;
+    }
+
+    @media (max-width: 380px) {
+      h1 {
+        font-size: 28px;
+      }
+
+      .names {
+        font-size: 18px;
+      }
+
+      .card {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="game">
+
+    <div class="logo">🏆</div>
+
+    <h1>Desafio<br>Milionário</h1>
+
+    <div class="names">Mayza &amp; Josué</div>
+
+    <div class="subtitle">
+      O grande desafio de perguntas e respostas
+    </div>
+
+    <section class="card">
+
+      <div class="players-title">
+        Escolha quem vai jogar
+      </div>
+
+      <div class="players">
+
+        <button class="player selected" onclick="selecionarJogador('Josué', this)">
+          <div class="avatar">👨🏻‍💻</div>
+          <div class="player-name">Josué</div>
+          <div class="player-info">Jogador 1</div>
+        </button>
+
+        <button class="player" onclick="selecionarJogador('Mayza', this)">
+          <div class="avatar">👩🏻</div>
+          <div class="player-name">Mayza</div>
+          <div class="player-info">Jogadora 2</div>
+        </button>
+
+      </div>
+
+      <div id="message"></div>
+
+      <button class="start-button" onclick="começarJogo()">
+        ▶ COMEÇAR O DESAFIO
+      </button>
+
+    </section>
+
+    <div class="footer">
+      Desafio Milionário • Mayza &amp; Josué
+    </div>
+
+  </main>
+
+  <script>
+    let jogadorSelecionado = "Josué";
+
+    function selecionarJogador(nome, elemento) {
+      jogadorSelecionado = nome;
+
+      document.querySelectorAll(".player").forEach(function(player) {
+        player.classList.remove("selected");
+      });
+
+      elemento.classList.add("selected");
+
+      document.getElementById("message").textContent =
+        "Jogador selecionado: " + nome;
+    }
+
+    function começarJogo() {
+      alert(
+        "Preparado, " +
+        jogadorSelecionado +
+        "? O desafio vai começar!"
+      );
+    }
+  </script>
+
+</body>
+</html>
