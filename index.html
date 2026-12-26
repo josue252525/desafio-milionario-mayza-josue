@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Desafio Milionário - Mayza & Josué</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top, #263b80, #090b18 65%);
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 600px;
+      text-align: center;
+    }
+
+    .imagem-principal {
+      width: 100%;
+      max-width: 500px;
+      border-radius: 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 0 30px rgba(255, 215, 0, 0.25);
+    }
+
+    h1 {
+      font-size: 34px;
+      color: #ffd700;
+      text-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+      margin-bottom: 8px;
+    }
+
+    .nomes {
+      font-size: 24px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .subtitulo {
+      color: #cfd5ff;
+      margin-bottom: 25px;
+    }
+
+    .jogadores {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      margin-bottom: 25px;
+    }
+
+    .jogador {
+      flex: 1;
+      max-width: 220px;
+      padding: 18px;
+      border: 2px solid #444b75;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.08);
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .jogador:hover {
+      transform: translateY(-4px);
+      border-color: #ffd700;
+    }
+
+    .jogador.selecionado {
+      border-color: #ffd700;
+      background: rgba(255, 215, 0, 0.12);
+      box-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
+    }
+
+    .avatar {
+      font-size: 50px;
+      margin-bottom: 8px;
+    }
+
+    .nome-jogador {
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .botao {
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: 15px;
+      background: linear-gradient(135deg, #ffd700, #ff9d00);
+      color: #151515;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(255, 174, 0, 0.25);
+      transition: 0.2s;
+    }
+
+    .botao:hover {
+      transform: translateY(-2px);
+    }
+
+    .botoes-secundarios {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .secundario {
+      flex: 1;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid #454b73;
+      background: rgba(255, 255, 255, 0.06);
+      color: white;
+      cursor: pointer;
+    }
+
+    @media (max-width: 500px) {
+      h1 {
+        font-size: 28px;
+      }
+
+      .nomes {
+        font-size: 21px;
+      }
+
+      .jogadores {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .jogador {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <img
+      class="imagem-principal"
+      src="https://github.com/user-attachments/assets/d2de5da4-155f-4f3e-8707-fdb4378d2de3"
+      alt="Desafio Milionário Mayza e Josué"
+    >
+
+    <h1>DESAFIO MILIONÁRIO</h1>
+
+    <div class="nomes">
+      MAYZA & JOSUÉ
+    </div>
+
+    <p class="subtitulo">
+      Teste seus conhecimentos e conquiste o maior prêmio!
+    </p>
+
+    <div class="jogadores">
+
+      <div
+        class="jogador selecionado"
+        onclick="selecionarJogador('Josué', this)"
+      >
+        <div class="avatar">👨‍💻</div>
+        <div class="nome-jogador">Josué</div>
+      </div>
+
+      <div
+        class="jogador"
+        onclick="selecionarJogador('Mayza', this)"
+      >
+        <div class="avatar">👩‍💻</div>
+        <div class="nome-jogador">Mayza</div>
+      </div>
+
+    </div>
+
+    <button class="botao" onclick="começarJogo()">
+      ▶ COMEÇAR JOGO
+    </button>
+
+    <div class="botoes-secundarios">
+
+      <button
+        class="secundario"
+        onclick="alert('O recorde será exibido aqui!')"
+      >
+        🏆 RECORDE
+      </button>
+
+      <button
+        class="secundario"
+        onclick="alert('Responda às perguntas e use suas ajudas para chegar ao maior prêmio!')"
+      >
+        ❓ COMO JOGAR
+      </button>
+
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
