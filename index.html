@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Desafio Milionário - Josué vs Major do Grau</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{min-height:100vh;background:radial-gradient(circle at top,#263b80,#090b18 65%);color:#fff;display:flex;justify-content:center;align-items:center;padding:20px}
+.container{width:100%;max-width:600px;text-align:center}
+.imagem-principal{width:100%;display:block;margin-bottom:20px;border-radius:18px;box-shadow:0 0 30px #ffd70040}
+h1{font-size:30px;color:#ffd700;margin-bottom:8px}
+.nomes{font-size:22px;font-weight:bold;margin-bottom:18px}
+.jogadores{display:flex;gap:12px;margin-bottom:20px}
+.jogador{flex:1;padding:16px;border:2px solid #444b75;border-radius:18px;background:#ffffff14;cursor:pointer;font-size:18px;font-weight:bold}
+#j1.selecionado{border-color:#2f8cff;box-shadow:0 0 20px #2f8cff80}
+#j2.selecionado{border-color:#ff3b3b;box-shadow:0 0 20px #ff3b3b80}
+.botao{width:100%;padding:16px;border:0;border-radius:15px;background:linear-gradient(135deg,#ffd700,#ff9d00);color:#151515;font-size:18px;font-weight:bold;cursor:pointer}
+.botoes-secundarios{display:flex;gap:10px;margin-top:12px}
+.secundario{flex:1;padding:12px;border-radius:12px;border:1px solid #454b73;background:#ffffff10;color:#fff;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="container">
+  <img class="imagem-principal" src="desafio-milionario-tela-principal.png" alt="Josué vs Major do Grau">
+  <h1>DESAFIO MILIONÁRIO</h1>
+  <div class="nomes">JOSUÉ vs MAJOR DO GRAU</div>
+  <div class="jogadores">
+    <div id="j1" class="jogador selecionado" onclick="selecionarJogador('Josué', this)">👑 Josué</div>
+    <div id="j2" class="jogador" onclick="selecionarJogador('Major do Grau', this)">👑 Major do Grau</div>
+  </div>
+  <button class="botao" onclick="comecarJogo()">▶ COMEÇAR JOGO</button>
+  <div class="botoes-secundarios">
+    <button class="secundario" onclick="mostrarRecorde()">🏆 RANKING</button>
+    <button class="secundario" onclick="mostrarComoJogar()">❓ COMO JOGAR</button>
+  </div>
+</div>
+<script src="script.js"></script>
+<script src="extra.js"></script>
+</body>
+</html>
